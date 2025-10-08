@@ -1,0 +1,36 @@
+{
+  "name": "Webtop Fedora",
+  "image": "lscr.io/linuxserver/webtop:fedora-xfce",
+  "forwardPorts": [3000, 3001],
+  "portsAttributes": {
+    "3001": {
+      "label": "Webtop (HTTPS)",
+      "onAutoForward": "openBrowser"
+    },
+    "3000": {
+      "label": "Webtop (HTTP)"
+    }
+  },
+  "containerEnv": {
+    "TZ": "Etc/UTC",
+    "PUID": "1000",
+    "PGID": "1000",
+    "CUSTOM_USER": "admin",
+    "PASSWORD": "secretpassword",
+    "TITLE": "Fedora Webtop",
+    "NO_FULL": "false",
+    "NO_DECOR": "false"
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      },
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "github.vscode-pull-request-github"
+      ]
+    }
+  },
+  "postCreateCommand": "echo '✅ Fedora Webtop container ready. Open port 3001 in the browser to start using it!'"
+}
